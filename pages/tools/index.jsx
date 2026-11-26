@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, FlaskConical, CheckCheck, LineChart } from 'lucide-react';
+import { ArrowRight, FlaskConical, CheckCheck, LineChart, ListChecks } from 'lucide-react';
 
 import Seo, { SITE } from '../../components/Seo';
 import Navbar from '../../components/Navbar';
@@ -29,6 +29,13 @@ const TOOLS = [
     title: 'Pendulum graph',
     body: 'Enter five lengths and times. Get the period, T², the graph of T² against length, and its gradient.',
   },
+  {
+    href: '/tools/practical-quiz',
+    icon: ListChecks,
+    subject: 'Chemistry, physics and biology',
+    title: 'Practical paper quiz',
+    body: 'Exam-style questions on tests, apparatus and observations, marked as you answer, with the reason for each.',
+  },
 ];
 
 export default function Tools() {
@@ -42,7 +49,7 @@ export default function Tools() {
     <>
       <Seo
         title="Free IGCSE practical tools — LaboraVR"
-        description="Free browser tools for IGCSE practicals: an ion identifier, an observation marker and a pendulum graph. No sign-up; nothing is sent anywhere."
+        description="Free browser tools for IGCSE practicals: an ion identifier, an observation marker, a pendulum graph and a practical paper quiz. No sign-up; nothing is sent anywhere."
         jsonLd={[list]}
       />
       <Navbar />
@@ -52,7 +59,7 @@ export default function Tools() {
         intro="Small tools for the practical papers, built on the same rules as the lab. Free, no sign-up, and they run in your browser."
       />
       <section className="bg-void pb-24">
-        <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-2">
           {TOOLS.map((t) => (
             <ScrollReveal key={t.href}>
               <Link

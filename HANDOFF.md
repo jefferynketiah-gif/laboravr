@@ -24,7 +24,7 @@ authority on whether chemistry content is correct).
 
 ## Map
 
-- `pages/` — `index`, `about`, `labs`, `competition`, `contact`, `privacy`, `404`; `pages/api/contact.js` is the only
+- `pages/` — `index`, `about`, `labs`, `practicals/`, `tools/`, `schools`, `competition`, `contact`, `privacy`, `404`; `pages/api/contact.js` is the only
   API route. `competition` shows the Meta VR Start competition film (YouTube, via `components/YouTubeFilm.jsx`) and
   the gallery in `public/competition/`.
 - `components/` — `TitrationDemo` (self-drawing SVG), `PrecipitateDemo`, `GlowCard`, `YouTubeFilm`, `FilmModal`
@@ -77,6 +77,17 @@ authority on whether chemistry content is correct).
   Stop exactly that process; never stop all node processes.
 - "LF will be replaced by CRLF" git warnings are harmless.
 - Node ES modules vs CommonJS: `generate-og.js` and `scripts/shoot.js` are CommonJS; `lib/*.js` are ESM.
+
+## Competition result (about 11 December 2026)
+
+In `pages/competition.jsx`, set `RESULT = { label, text }`. Nothing else needs to change. Use the exact title the
+organisers give, never a stronger one. Ready-made wordings:
+
+- **A prize or a named place:** label `RESULT · DECEMBER 2026`, text `LaboraVR was named <exact title> in the Meta VR
+  Start Developer Competition 2026.` Then decide whether to link the Devpost page (not before the results).
+- **Not placed:** either leave `RESULT` null and change the entry's status to `SUBMITTED · NOVEMBER 2026`, or label
+  `RESULT · DECEMBER 2026`, text `The results are out. LaboraVR was not placed this time, and the work goes on with
+  the first schools.`
 
 ## Open items
 

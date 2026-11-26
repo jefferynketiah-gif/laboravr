@@ -6,10 +6,12 @@ import { X } from 'lucide-react';
 import Wordmark from './Wordmark';
 
 const links = [
-  { href: '/',        label: 'Home'  },
+  // `wide`: shown in the desktop bar only from 1024px; the logo already links home, and the bar has no room at 768px.
+  { href: '/',        label: 'Home', wide: true },
   { href: '/labs',        label: 'Labs'  },
   { href: '/practicals',  label: 'Practicals' },
   { href: '/tools',       label: 'Tools' },
+  { href: '/schools',     label: 'Schools' },
   { href: '/competition', label: 'Competition' },
   { href: '/about',       label: 'About' },
 ];
@@ -42,14 +44,14 @@ export default function Navbar({ dark = false }) {
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden md:flex gap-5 lg:gap-8 items-center">
+          <div className="hidden md:flex gap-4 lg:gap-8 items-center">
             {links.map((l) => {
               const active = router.pathname === l.href || (l.href !== '/' && router.pathname.startsWith(`${l.href}/`));
               return (
                 <Link
                   key={l.href}
                   href={l.href}
-                  className={`relative text-sm font-medium transition-colors duration-200 group ${
+                  className={`relative text-sm font-medium transition-colors duration-200 group ${l.wide ? 'hidden lg:inline' : ''} ${
                     onDark
                       ? active ? 'text-white' : 'text-white/70 hover:text-white'
                       : active ? 'text-chalk' : 'text-muted hover:text-chalk'
@@ -67,7 +69,7 @@ export default function Navbar({ dark = false }) {
             })}
             <Link
               href="/contact"
-              className="btn-glow bg-uv text-white text-sm px-5 py-2.5 rounded-lg font-semibold hover:bg-uv-bright transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-uv"
+              className="btn-glow bg-uv text-white text-sm px-4 lg:px-5 py-2.5 rounded-lg whitespace-nowrap font-semibold hover:bg-uv-bright transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-uv"
             >
               Join the pilot
             </Link>

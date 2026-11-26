@@ -14,9 +14,14 @@ import YouTubeFilm from '../components/YouTubeFilm';
 
 const FILM_ID = 'lS0m0WvklyA';
 
+// Results day (about 11 December 2026): set RESULT and nothing else needs to change. A banner appears under the
+// header and the entry's status line updates. Leave it null until the result is public, and say exactly what
+// happened, nothing more. Ready-made wordings for each outcome are in HANDOFF.md ("Competition result").
+const RESULT = null; // e.g. { label: 'RESULT · DECEMBER 2026', text: '…' }
+
 const entries = [
   {
-    status: 'RESULTS ABOUT 11 DECEMBER 2026',
+    status: RESULT ? RESULT.label : 'RESULTS ABOUT 11 DECEMBER 2026',
     live: true,
     name: 'Meta VR Start Developer Competition 2026',
     detail: 'Productivity track, Adapted division. Submitted on 18 November 2026 with the film above.',
@@ -96,6 +101,17 @@ export default function Competition() {
         accentWord="in your hands."
         intro="LaboraVR was submitted to the Meta VR Start Developer Competition 2026. This is the film and the work behind the entry: chemistry, physics and biology practicals, done with bare hands and marked like an examiner."
       />
+
+      {RESULT && (
+        <section className="bg-void pb-10">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="rounded-3xl border border-uv/30 bg-uv-dim px-6 py-5 md:px-8">
+              <p className="mb-1 font-mono text-[11px] tracking-[0.2em] text-uv">{RESULT.label}</p>
+              <p className="text-lg font-semibold text-chalk">{RESULT.text}</p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Film */}
       <section className="relative bg-void pb-16 md:pb-24">

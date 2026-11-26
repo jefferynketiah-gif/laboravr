@@ -5,6 +5,7 @@ const PRODUCT_LINKS = [
   { href: '/labs',        label: 'Labs'           },
   { href: '/practicals',  label: 'Practicals'     },
   { href: '/tools',       label: 'Free tools'     },
+  { href: '/schools',     label: 'For schools'    },
   { href: '/competition', label: 'Competition film' },
   { href: '/contact',     label: 'Join the pilot' },
 ];
