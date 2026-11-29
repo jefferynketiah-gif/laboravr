@@ -24,7 +24,7 @@ authority on whether chemistry content is correct).
 
 ## Map
 
-- `pages/` — `index`, `about`, `labs`, `competition`, `contact`, `privacy`, `404`; `pages/api/contact.js` is the only
+- `pages/` — `index`, `about`, `labs`, `practicals/`, `tools/`, `schools`, `competition`, `contact`, `privacy`, `404`; `pages/api/contact.js` is the only
   API route. `competition` shows the Meta VR Start competition film (YouTube, via `components/YouTubeFilm.jsx`) and
   the gallery in `public/competition/`.
 - `components/` — `TitrationDemo` (self-drawing SVG), `PrecipitateDemo`, `GlowCard`, `YouTubeFilm`, `FilmModal`
@@ -39,7 +39,10 @@ authority on whether chemistry content is correct).
 - Contact flow: form → `/api/contact` → insert into Supabase `contact_submissions` → Gmail notification to
   the owner (Reply-To = visitor) → Resend confirmation to the visitor from `noreply@laboravr.com`
   (no Reply-To; it says nobody monitors it). Failed emails are logged and never fail the submission.
-  The curriculum choice is stored as a "Curriculum: …" first line of the `message` column.
+  The role ("I am: School or teacher / Parent or guardian / Student / Other") and the curriculum are stored as the
+  first two lines of the `message` column. Parents and students may leave the school blank; it is saved as
+  "Not given" and left out of the confirmation email. The `department` column now holds the subject, including
+  "All three sciences".
 
 ## Where things are configured (none of this is in git)
 
@@ -77,6 +80,17 @@ authority on whether chemistry content is correct).
   Stop exactly that process; never stop all node processes.
 - "LF will be replaced by CRLF" git warnings are harmless.
 - Node ES modules vs CommonJS: `generate-og.js` and `scripts/shoot.js` are CommonJS; `lib/*.js` are ESM.
+
+## Competition result (about 11 December 2026)
+
+In `pages/competition.jsx`, set `RESULT = { label, text }`. Nothing else needs to change. Use the exact title the
+organisers give, never a stronger one. Ready-made wordings:
+
+- **A prize or a named place:** label `RESULT · DECEMBER 2026`, text `LaboraVR was named <exact title> in the Meta VR
+  Start Developer Competition 2026.` Then decide whether to link the Devpost page (not before the results).
+- **Not placed:** either leave `RESULT` null and change the entry's status to `SUBMITTED · NOVEMBER 2026`, or label
+  `RESULT · DECEMBER 2026`, text `The results are out. LaboraVR was not placed this time, and the work goes on with
+  the first schools.`
 
 ## Open items
 

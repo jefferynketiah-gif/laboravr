@@ -193,6 +193,33 @@ animation class should be added to that list too.
 - The science in `lib/ions.js` and `lib/observations.js` must match the
   practical pages' tables.
 
+### For schools and the quiz (Stage 6, Nov 2026)
+
+- `/tools/practical-quiz`: questions in `lib/quiz.js`, each tied to a practical
+  slug; the answers must match that practical's table. Every practical with a
+  question links to the quiz automatically (`lib/practicals.js`). Feedback uses
+  emerald for right and red for wrong, the one place those colours appear; the
+  explanation box is emerald or `warm-bg`. The score bar is sticky under the nav from `md` up (on a phone it
+  would cover a third of the screen). In the nav, "Home" shows only from `lg`
+  (the logo links home) so the bar fits on one line at 768px.
+  Tools hub is now two columns (four cards).
+- `/schools`: for a head of science. Problem cards, four steps in the headset,
+  coverage per subject straight from `lib/practicals.js` (so new practicals
+  appear on their own), what you need, the pilot (same three points as
+  `/contact`), an FAQ (`FAQPage` JSON-LD) with native `<details>`, ink CTA.
+  All CTAs go to `/contact`, which is the pilot form. "Schools" is in the nav;
+  check the bar still fits at 768px if a link is added.
+- `/schools` also speaks to parents and students: a white card before the FAQ
+  ("Not a school?") with a primary CTA to `/contact` and a secondary outline
+  button to `/tools`. It says plainly that LaboraVR does not replace the real
+  practical.
+- `/contact` starts with "I am a" pill radios (school or teacher, parent or
+  guardian, student, other), styled like the tools' `Chips`. Only a school or
+  teacher must name an institution; the labels and placeholders change with
+  the choice.
+- `/competition` has a `RESULT` constant (null). Setting it shows a `uv-dim`
+  banner under the header and updates the entry's status line.
+
 ## 6. Imagery
 
 - **Real screenshots and real footage over generated/stock images.** Every
