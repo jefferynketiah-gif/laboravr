@@ -18,13 +18,17 @@ const inputClass =
 const pilotPoints = [
   'No cost, and no commitment to buy afterwards.',
   'We fit the first practicals to your existing syllabus, not a generic one.',
-  'In exchange we want honest feedback from demonstrators and students.',
+  'In exchange we want honest feedback from teachers, parents and students.',
 ];
 
+// Who is getting in touch. Keep in step with ROLES in pages/api/contact.js.
+const ROLES = ['School or teacher', 'Parent or guardian', 'Student', 'Other'];
+
+const EMPTY = { role: '', name: '', email: '', university: '', department: '', curriculum: '', message: '' };
+
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: '', email: '', university: '', department: '', curriculum: '', message: '',
-  });
+  const [form, setForm] = useState(EMPTY);
+  const isSchool = form.role === 'School or teacher';
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
 
   const handleChange = (e) =>
@@ -41,7 +45,7 @@ export default function Contact() {
       });
       if (!res.ok) throw new Error('Request failed');
       setStatus('sent');
-      setForm({ name: '', email: '', university: '', department: '', curriculum: '', message: '' });
+      setForm(EMPTY);
     } catch {
       setStatus('error');
     }
@@ -51,14 +55,14 @@ export default function Contact() {
     <>
       <Seo
         title="Join the pilot — LaboraVR"
-        description="Bring LaboraVR's virtual science labs to your department. Tell us what you teach."
+        description="Join the LaboraVR pilot: schools, teachers, parents and students are all welcome. Tell us who you are and what you study or teach."
       />
       <Navbar />
 
       <PageHeader
         eyebrow="PILOT PROGRAMME"
-        title="Tell us what you teach."
-        intro="We're fitting the first labs around real syllabuses. Send us your department and we'll come back within two working days."
+        title="Tell us who you are."
+        intro="Schools, teachers, parents and students are all welcome. We're fitting the first labs around real syllabuses. Tell us what you teach or study and we'll come back within two working days."
       />
 
       <section className="relative bg-void grain py-20 md:py-28 overflow-hidden">
@@ -109,6 +113,27 @@ export default function Contact() {
             </AnimatePresence>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              <fieldset>
+                <legend className={labelClass}>I AM A</legend>
+                <div className="flex flex-wrap gap-2">
+                  {ROLES.map((r) => (
+                    <label
+                      key={r}
+                      className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-within:ring-2 focus-within:ring-uv/40 focus-within:ring-offset-2 ${
+                        form.role === r ? 'border-uv bg-uv text-white' : 'border-edge bg-white text-chalk hover:border-uv/40'
+                      }`}
+                    >
+                      <input
+                        type="radio" name="role" value={r} required
+                        checked={form.role === r} onChange={handleChange}
+                        className="sr-only"
+                      />
+                      {r}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className={labelClass}>YOUR NAME</label>
@@ -129,22 +154,26 @@ export default function Contact() {
               </div>
 
               <div>
-                <label htmlFor="university" className={labelClass}>INSTITUTION</label>
+                <label htmlFor="university" className={labelClass}>
+                  {isSchool ? 'SCHOOL OR INSTITUTION' : 'SCHOOL (OPTIONAL)'}
+                </label>
                 <input
-                  id="university" name="university" type="text" required
+                  id="university" name="university" type="text" required={isSchool}
                   value={form.university} onChange={handleChange}
-                  className={inputClass} placeholder="A school or university"
+                  className={inputClass}
+                  placeholder={isSchool ? 'A school or university' : 'The school you or your child attend, if you like'}
                 />
               </div>
 
               <div>
-                <label htmlFor="department" className={labelClass}>DEPARTMENT</label>
+                <label htmlFor="department" className={labelClass}>SUBJECT</label>
                 <select
                   id="department" name="department" required
                   value={form.department} onChange={handleChange}
                   className={inputClass + ' cursor-pointer'}
                 >
-                  <option value="">Select a department</option>
+                  <option value="">Select a subject</option>
+                  <option value="All three sciences">All three sciences</option>
                   <option value="Chemistry">Chemistry</option>
                   <option value="Physics">Physics</option>
                   <option value="Biology">Biology</option>
@@ -170,13 +199,17 @@ export default function Contact() {
 
               <div>
                 <label htmlFor="message" className={labelClass}>
-                  WHAT PRACTICALS ARE HARDEST TO RUN? (OPTIONAL)
+                  {isSchool ? 'WHAT PRACTICALS ARE HARDEST TO RUN? (OPTIONAL)' : 'ANYTHING ELSE WE SHOULD KNOW? (OPTIONAL)'}
                 </label>
                 <textarea
                   id="message" name="message" rows={5}
                   value={form.message} onChange={handleChange}
                   className={inputClass + ' resize-none'}
-                  placeholder="Class sizes, equipment you're short of, anything that gets cut first."
+                  placeholder={
+                    isSchool
+                      ? "Class sizes, equipment you're short of, anything that gets cut first."
+                      : 'The exam year, the practicals that are hard to get to do at school, where you are.'
+                  }
                 />
               </div>
 
@@ -237,7 +270,7 @@ export default function Contact() {
               </div>
 
               <p className="pt-2 text-sm leading-relaxed text-muted">
-                Based in France. Schools and families in Ghana are especially welcome to get in touch.
+                Based in France. Schools, parents and students in Ghana are especially welcome to get in touch.
               </p>
             </GlowCard>
           </aside>

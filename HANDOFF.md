@@ -39,7 +39,10 @@ authority on whether chemistry content is correct).
 - Contact flow: form → `/api/contact` → insert into Supabase `contact_submissions` → Gmail notification to
   the owner (Reply-To = visitor) → Resend confirmation to the visitor from `noreply@laboravr.com`
   (no Reply-To; it says nobody monitors it). Failed emails are logged and never fail the submission.
-  The curriculum choice is stored as a "Curriculum: …" first line of the `message` column.
+  The role ("I am: School or teacher / Parent or guardian / Student / Other") and the curriculum are stored as the
+  first two lines of the `message` column. Parents and students may leave the school blank; it is saved as
+  "Not given" and left out of the confirmation email. The `department` column now holds the subject, including
+  "All three sciences".
 
 ## Where things are configured (none of this is in git)
 

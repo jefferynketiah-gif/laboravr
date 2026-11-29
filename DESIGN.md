@@ -209,6 +209,14 @@ animation class should be added to that list too.
   `/contact`), an FAQ (`FAQPage` JSON-LD) with native `<details>`, ink CTA.
   All CTAs go to `/contact`, which is the pilot form. "Schools" is in the nav;
   check the bar still fits at 768px if a link is added.
+- `/schools` also speaks to parents and students: a white card before the FAQ
+  ("Not a school?") with a primary CTA to `/contact` and a secondary outline
+  button to `/tools`. It says plainly that LaboraVR does not replace the real
+  practical.
+- `/contact` starts with "I am a" pill radios (school or teacher, parent or
+  guardian, student, other), styled like the tools' `Chips`. Only a school or
+  teacher must name an institution; the labels and placeholders change with
+  the choice.
 - `/competition` has a `RESULT` constant (null). Setting it shows a `uv-dim`
   banner under the header and updates the entry's status line.
 

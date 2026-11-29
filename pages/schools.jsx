@@ -61,6 +61,10 @@ const FAQ = [
     a: 'Nothing, and there is no commitment to buy afterwards. We ask for honest feedback from demonstrators and students.',
   },
   {
+    q: 'Can a parent or a student join without a school?',
+    a: 'Yes. The pilot is open to parents, guardians and students as well as schools. Choose who you are on the pilot form.',
+  },
+  {
     q: 'Is there anything students can use without a headset?',
     a: 'Yes. The free tools and the practical pages work in any browser, for homework and revision.',
   },
@@ -83,7 +87,7 @@ export default function Schools() {
     <>
       <Seo
         title="For schools: IGCSE science practicals in VR — LaboraVR"
-        description="LaboraVR gives every student hands-on IGCSE chemistry, physics and biology practicals in a headset, marked like an examiner. Join the free pilot."
+        description="LaboraVR gives every student hands-on IGCSE chemistry, physics and biology practicals in a headset, marked like an examiner. Schools, parents and students can join the free pilot."
         jsonLd={[faq, crumbs]}
       />
       <Navbar />
@@ -234,6 +238,43 @@ export default function Schools() {
             >
               Join the pilot <ArrowRight size={16} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Parents and students */}
+      <section className="bg-void pt-20 md:pt-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="grid items-center gap-10 rounded-3xl border border-edge bg-white p-8 shadow-sm md:grid-cols-[3fr_2fr] md:p-12">
+            <div>
+              <p className="mb-4 font-mono text-[11px] tracking-[0.2em] text-uv">NOT A SCHOOL? PARENTS AND STUDENTS</p>
+              <h2 className="mb-5 text-3xl font-extrabold tracking-tightest text-chalk md:text-4xl">
+                For the student who wants to be a doctor or an engineer.
+              </h2>
+              <p className="mb-4 leading-relaxed text-chalk-dim">
+                Some students go to a school with little equipment. Some learn best by seeing and doing, not by memorising
+                a description of a practical they never did. LaboraVR lets them do it with their own hands, as often as
+                they need, wherever they are.
+              </p>
+              <p className="leading-relaxed text-chalk-dim">
+                It does not replace the real practical. It gets them ready for it, and for the exam. Parents, guardians
+                and students can join the pilot too.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/contact"
+                className="btn-glow inline-flex items-center justify-center gap-2 rounded-full bg-uv px-7 py-3.5 font-semibold text-white transition-colors hover:bg-uv-bright"
+              >
+                Join the pilot as a family <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/tools"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-edge px-7 py-3.5 font-semibold text-chalk transition-colors hover:border-uv/40"
+              >
+                Try the free tools first
+              </Link>
+            </div>
           </div>
         </div>
       </section>
